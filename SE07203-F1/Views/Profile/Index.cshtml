@@ -1,0 +1,60 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model SE07203_F1.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2><i class="bi bi-person-badge"></i> Hồ sơ cá nhân</h2>
+        <hr />
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <dl class="row">
+
+            <dt class="col-sm-3">Tên đăng nhập</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Username)</dd>
+
+            <dt class="col-sm-3">Họ và Tên</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.FullName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DateOfBirth)</dt>
+            <dd class="col-sm-9">@(Model.DateOfBirth.HasValue ? Model.DateOfBirth.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Gender)</dt>
+            <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Gender) ? "Chưa cập nhật" : Model.Gender)</dd>
+            
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PhoneNumber)</dt>
+            <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.PhoneNumber) ? "Chưa cập nhật" : Model.PhoneNumber)</dd> 
+
+            <dt class="col-sm-3">Địa chỉ</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.AddressLine1))
+                {
+                    @($"{Model.AddressLine1}, {Model.City}, {Model.Country}")
+                }
+                else
+                {
+                    <span>Chưa cập nhật</span>
+                }
+            </dd>
+        </dl>
+
+        <div class="mt-4">
+            <a asp-action="Edit" class="btn btn-primary">
+                <i class="bi bi-pencil-square"></i> Chỉnh sửa Profile
+            </a>
+        </div>
+    </div>
+</div>

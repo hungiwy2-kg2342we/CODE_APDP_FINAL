@@ -1,0 +1,39 @@
+﻿@model IEnumerable<SE07203_F1.Models.Attendance>
+
+<div class="container mt-4">
+    <h3>Lịch sử điểm danh: <span class="text-primary">@ViewBag.ClassName</span></h3>
+    <a href="javascript:history.back()" class="btn btn-secondary mb-3">Quay lại</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Ngày</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.AttendDate.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (item.Status == "Present")
+                        {
+                            <span class="badge bg-success">Có mặt</span>
+                        }
+                        else if (item.Status == "Absent")
+                        {
+
+                            <span class="badge bg-danger">Vắng</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-warning text-dark">@item.Status</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
